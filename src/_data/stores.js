@@ -39,7 +39,7 @@
 //      明治神宮       →  /tokyo/meiji-jingu/
 //      広島駅         →  /hiroshima/hiroshima-station/
 //      道頓堀東通1F   →  /osaka/dotonbori-higashidori/
-//      ロンドン       →  /london/soho/
+//      ロンドン       →  /london/soho/   ※明洞デザイン（store-myeongdong.njk）
 //
 //  ■ 新しい店舗を追加する手順
 //
@@ -1375,62 +1375,99 @@ const stores = [
   },
   // ─────────────────────────────────────────────
   // ロンドン店   →  /london/soho/
+  //   ★ この店舗だけ「明洞バーガー」と同じデザイン（design: "myeongdong"）。
+  //     見た目は src/store-myeongdong.njk（korea リポジトリから移植）で作られ、
+  //     項目名も他の店舗と違います（name_full_en / hero_image / copy など）。
   //   準備中（Notion「店舗&GB」⭐️ロンドン①バーガー / GB状態: 準備中 / オープン予定 2026-12-16）。
-  //   初の海外店舗。電話（Notion: 12/2取得予定）・地図（GB開設後）・営業時間は確定待ち（下の TODO）。
+  //   電話（Notion: 12/2取得予定）・地図（GB開設後）・営業時間は確定待ち（下の TODO）。
   //   電話番号は英国なので tel_raw は「先頭の0を取って 44 を付ける」（例: 020 1234 5678 → 442012345678）。
-  //   tel_raw が空の間は電話ボタン・電話欄は自動で非表示になります。
+  //   tel_raw も tablecheck_url も空の間は、予約／電話ボタンは自動で非表示になります。
+  //   写真は明洞バーガーのもの（ステーキとバーガーのみ）を仮で使用。差し替えは assets/london/ へ。
   // ─────────────────────────────────────────────
   {
+    design: "myeongdong",
+
     // --- 社内名称（社内での呼び名。自由記入。ページには出ません） ---
     internal_name: "ロンドン",
-
-    // --- 店名 ---（Notion の GB店名そのまま）
-    name: "Wagyu Burger Steak London Halal Restaurant",
-    name_short: "London Soho",
 
     // --- URL（ページのアドレスになります） ---
     region: "london",
     slug: "soho",
 
-    // --- ページ内の地名表示 ---
-    area_label: "SOHO · LONDON",
+    // --- 店名 ---（Notion の GB店名そのまま）
+    name_full_en: "Wagyu Burger Steak London Halal Restaurant",
+    name_short: "London Soho",     // オープニング演出で大きく出る名前
+
+    // --- 立地 ---
     city: "London",
-    hero_headline_place: "London's Soho",
+    pref: "Soho",
+    address_en: "Ground, 42 Rupert Street, London",   // Notion「GB住所」
+    address_postal: "W1D 6DP",
+    //   正式な住所（Notion）: Basement, ground, first, second, third floors, 42 Rupert Street, London W1D 6DP
 
-    // --- 住所・最寄り駅 ---
-    address_jp: "Basement, ground, first, second, third floors, 42 Rupert Street, London W1D 6DP",  // Notion「正式な住所」
-    address_en: "Ground, 42 Rupert Street, London W1D 6DP, United Kingdom",                         // Notion「GB住所」
-    station_en: "Piccadilly Circus Station",
-    station_note: "Soho, West End",
+    // --- 連絡先 ---
+    tel_display: "",                // TODO: 取得後に記入（Notion「GB電話」）
+    tel_raw: "",                    // TODO: 英国番号は 44 + 先頭0を除いた番号
 
-    // --- 営業時間 ---
-    hours: "11:00 — 23:00",             // TODO: 要確認（仮で他店と同じ時間）
-    hours_note: "Open Daily",
-    hours_special: "",
+    // --- 営業 ---
+    hours: "11:00 – 23:00",         // TODO: 仮（確定したら opens / closes も合わせて変更）
+    hours_note: "",
 
-    // --- モーニング（朝食・ブランチ） ---
-    morning: false,
-    morning_hours: "",
-    morning_note: "",
-
-    // --- 電話番号 ---
-    tel_display: "",                    // TODO: 取得後に記入（Notion「GB電話」）
-    tel_raw: "",                        // TODO: 英国番号は 44 + 先頭0を除いた番号
-
-    // --- リンク ---
+    // --- 予約・地図 ---
     reserve_system: "tablecheck",
-    tablecheck_url: "",                 // Notion「Table check」は "-"（未開設）
-    maps_link: "",                      // GB開設後に 共有→リンクをコピー の URL を貼る
-    maps_embed: "",                     // GB開設後に 共有→地図を埋め込む の src の中身だけを貼る
-    instagram_url: "https://www.instagram.com/5w_tokyo_official/",
+    tablecheck_url: "",             // Notion「Table check」は "-"（未開設）
+    maps_link: "",                  // GB開設後に 共有→リンクをコピー の URL を貼る
+    maps_embed: "",                 // GB開設後に 共有→地図を埋め込む の src の中身だけを貼る
 
-    // --- Googleレビュー ---
-    google_rating: "",
-    google_count: "",
-    google_rating_img: "assets/google_rating.jpg",
+    // --- 店舗情報 ---
+    payment_note: "Cash · Credit card",
+    seats: "80 seats",              // Notion「席数」
+    seats_note: "",
 
-    // --- ヒーロー写真 ---
-    hero_photos: [],
+    // --- 構造化データ（Google検索対策）---
+    address_country: "GB",
+    currency: "GBP",
+    price_range: "",
+    opens: "11:00",                 // TODO: 仮
+    closes: "23:00",                // TODO: 仮
+    geo_lat: "",
+    geo_lng: "",
+    serves_cuisine: ["Burger", "Steak", "Wagyu", "Halal"],
+
+    // --- 画像 ---（明洞バーガーの写真を仮で使用。ピザは無いので外している）
+    hero_image: "/assets/london/hero.jpg",
+    gallery_images: [
+      { img: "/assets/london/steak.jpg",        label: "Wagyu steak" },
+      { img: "/assets/london/steak-burger.jpg", label: "Steak & wagyu burger" },
+    ],
+
+    // --- Tripadvisor ---（明洞と同じく銀座本店の実績として掲載）
+    tripadvisor: {
+      image: "/assets/tripadvisor.jpg",
+      headline: "Our Ginza flagship store ranked <em>No.1</em> in the Gourmet &amp; Restaurant category in Tokyo on Tripadvisor.",
+      // ⚠ 銀座本店のランキングであり「この店舗」の実績ではない旨を必ず明記
+      note: "August 2025 – March 2026 · Among 103,647 restaurants. This No.1 ranking refers to our Ginza flagship store in Tokyo, not this location.",
+      url: "",
+    },
+
+    // --- 文言 ---（明洞バーガーの文言からピザを外したもの）
+    copy: {
+      meta_desc: "Wagyu Burger Steak London Halal Restaurant — halal wagyu burgers and steak in Soho, London.",
+      og_desc: "Halal wagyu burgers and steak in Soho, London.",
+      hero_kicker: "WAGYU",
+      hero_sub: "Halal · Burger · Steak",
+      philosophy_title: "Three principles<br>One fire",
+      philosophy_lead: "Every plate is built on three uncompromising commitments — to craft, to faith, and to the quality of the wagyu itself.",
+      pillars: [
+        { num: "01", title: "Halal Muslim Friendly", text: "Every ingredient, utensil and process — uncompromisingly, transparently halal-friendly." },
+        { num: "02", title: "Vegan & Gluten Free", text: "A full plant-based Food set option." },
+        { num: "03", title: "Premium Wagyu", text: "Carefully selected wagyu — in the steak and in the patty." },
+      ],
+      gallery_eyebrow: "The Plate",
+      gallery_title: "A study in detail",
+      gallery_label: "The signature plate",
+      halal_text: "A halal-friendly menu with vegan and gluten-free options, designed so every guest can enjoy authentic wagyu with confidence.",
+    },
   },
 ];
 
@@ -1443,8 +1480,18 @@ const merged = stores.map((store) => {
   return m;
 });
 
+// 明洞デザイン（design: "myeongdong"）の店舗は src/store-myeongdong.njk で、
+// それ以外は src/store.njk で生成する
+const brand = {
+  brand_name: "Halal Wagyu Burger",
+  meta_pixel_id: "",
+  tiktok_pixel_id: "",
+};
+
 export default {
   domain,
   defaults,
-  stores: merged,
+  brand,
+  stores: merged.filter((s) => s.design !== "myeongdong"),
+  myeongdong_stores: stores.filter((s) => s.design === "myeongdong"),
 };
