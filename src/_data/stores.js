@@ -39,6 +39,7 @@
 //      明治神宮       →  /tokyo/meiji-jingu/
 //      広島駅         →  /hiroshima/hiroshima-station/
 //      道頓堀東通1F   →  /osaka/dotonbori-higashidori/
+//      ロンドン       →  /london/soho/
 //
 //  ■ 新しい店舗を追加する手順
 //
@@ -1360,6 +1361,65 @@ const stores = [
     // --- リンク ---
     reserve_system: "tablecheck",
     tablecheck_url: "",                 // 未開設。空のままなので「電話で予約」ボタンになります
+    maps_link: "",                      // GB開設後に 共有→リンクをコピー の URL を貼る
+    maps_embed: "",                     // GB開設後に 共有→地図を埋め込む の src の中身だけを貼る
+    instagram_url: "https://www.instagram.com/5w_tokyo_official/",
+
+    // --- Googleレビュー ---
+    google_rating: "",
+    google_count: "",
+    google_rating_img: "assets/google_rating.jpg",
+
+    // --- ヒーロー写真 ---
+    hero_photos: [],
+  },
+  // ─────────────────────────────────────────────
+  // ロンドン店   →  /london/soho/
+  //   準備中（Notion「店舗&GB」⭐️ロンドン①バーガー / GB状態: 準備中 / オープン予定 2026-12-16）。
+  //   初の海外店舗。電話（Notion: 12/2取得予定）・地図（GB開設後）・営業時間は確定待ち（下の TODO）。
+  //   電話番号は英国なので tel_raw は「先頭の0を取って 44 を付ける」（例: 020 1234 5678 → 442012345678）。
+  //   tel_raw が空の間は電話ボタン・電話欄は自動で非表示になります。
+  // ─────────────────────────────────────────────
+  {
+    // --- 社内名称（社内での呼び名。自由記入。ページには出ません） ---
+    internal_name: "ロンドン",
+
+    // --- 店名 ---（Notion の GB店名そのまま）
+    name: "Wagyu Burger Steak London Halal Restaurant",
+    name_short: "London Soho",
+
+    // --- URL（ページのアドレスになります） ---
+    region: "london",
+    slug: "soho",
+
+    // --- ページ内の地名表示 ---
+    area_label: "SOHO · LONDON",
+    city: "London",
+    hero_headline_place: "London's Soho",
+
+    // --- 住所・最寄り駅 ---
+    address_jp: "Basement, ground, first, second, third floors, 42 Rupert Street, London W1D 6DP",  // Notion「正式な住所」
+    address_en: "Ground, 42 Rupert Street, London W1D 6DP, United Kingdom",                         // Notion「GB住所」
+    station_en: "Piccadilly Circus Station",
+    station_note: "Soho, West End",
+
+    // --- 営業時間 ---
+    hours: "11:00 — 23:00",             // TODO: 要確認（仮で他店と同じ時間）
+    hours_note: "Open Daily",
+    hours_special: "",
+
+    // --- モーニング（朝食・ブランチ） ---
+    morning: false,
+    morning_hours: "",
+    morning_note: "",
+
+    // --- 電話番号 ---
+    tel_display: "",                    // TODO: 取得後に記入（Notion「GB電話」）
+    tel_raw: "",                        // TODO: 英国番号は 44 + 先頭0を除いた番号
+
+    // --- リンク ---
+    reserve_system: "tablecheck",
+    tablecheck_url: "",                 // Notion「Table check」は "-"（未開設）
     maps_link: "",                      // GB開設後に 共有→リンクをコピー の URL を貼る
     maps_embed: "",                     // GB開設後に 共有→地図を埋め込む の src の中身だけを貼る
     instagram_url: "https://www.instagram.com/5w_tokyo_official/",
