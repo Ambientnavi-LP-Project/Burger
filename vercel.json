@@ -19,6 +19,26 @@
       "source": "/kyoto/gojozaka/",
       "destination": "https://halal-food-wagyu.com/kyoto/gots-gojozaka-burger/",
       "permanent": true
+    },
+    {
+      "source": "/tokyo/shin-okubo",
+      "destination": "https://halal-food-wagyu.com/tokyo/kabukicho/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/shin-okubo/",
+      "destination": "https://halal-food-wagyu.com/tokyo/kabukicho/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/gion",
+      "destination": "/kyoto/pontocho/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/gion/",
+      "destination": "/kyoto/pontocho/",
+      "permanent": true
     }
   ]
 }
