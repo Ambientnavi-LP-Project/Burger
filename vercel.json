@@ -22,22 +22,22 @@
     },
     {
       "source": "/tokyo/shin-okubo",
-      "destination": "https://halal-food-wagyu.com/tokyo/kabukicho/",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
       "permanent": true
     },
     {
       "source": "/tokyo/shin-okubo/",
-      "destination": "https://halal-food-wagyu.com/tokyo/kabukicho/",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
       "permanent": true
     },
     {
       "source": "/kyoto/gion",
-      "destination": "/kyoto/pontocho/",
+      "destination": "/kyoto/nishiki-market/",
       "permanent": true
     },
     {
       "source": "/kyoto/gion/",
-      "destination": "/kyoto/pontocho/",
+      "destination": "/kyoto/nishiki-market/",
       "permanent": true
     }
   ]
