@@ -19,6 +19,26 @@
       "source": "/kyoto/gojozaka/",
       "destination": "https://halal-food-wagyu.com/kyoto/gots-gojozaka-burger/",
       "permanent": true
+    },
+    {
+      "source": "/tokyo/shin-okubo",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
+      "permanent": true
+    },
+    {
+      "source": "/tokyo/shin-okubo/",
+      "destination": "https://halal-food-wagyu.com/tokyo/gots-shinjuku-higashiguchi-burger/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/gion",
+      "destination": "/kyoto/nishiki-market/",
+      "permanent": true
+    },
+    {
+      "source": "/kyoto/gion/",
+      "destination": "/kyoto/nishiki-market/",
+      "permanent": true
     }
   ]
 }

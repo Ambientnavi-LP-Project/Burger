@@ -20,7 +20,6 @@
 //      たまたま全店フロア付きになっています。付けるかどうかは店舗ごとに自由です）
 //
 //      浅草商店街1F   →  /tokyo/asakusa-shotengai/
-//      新大久保1F     →  /tokyo/shin-okubo/
 //      東銀座1F       →  /tokyo/higashi-ginza/
 //      お初天神1F     →  /osaka/ohatsu-tenjin/
 //      黒門市場       →  /osaka/kuromon-market/
@@ -33,7 +32,6 @@
 //      伏見稲荷1F     →  /kyoto/fushimi-inari/
 //      五条坂1F       →  /kyoto/gojozaka/
 //      五条坂4F       →  /kyoto/gojozaka-4f/
-//      祇園四条       →  /kyoto/gion/
 //      近鉄奈良       →  /nara/kintetsu-nara/
 //      大淀南         →  /osaka/oyodominami/
 //      明治神宮       →  /tokyo/meiji-jingu/
@@ -392,65 +390,6 @@ const stores = [
       "assets/hero_ohatsu-tenjin_1.jpg",
       "assets/hero_ohatsu-tenjin_2.jpg",
       "assets/hero_ohatsu-tenjin_3.jpg",
-    ],
-  },
-
-  // ─────────────────────────────────────────────
-  // 新大久保店   →  /tokyo/shin-okubo/
-  // ─────────────────────────────────────────────
-  {
-    // --- 社内名称（社内での呼び名。自由記入。ページには出ません） ---
-    internal_name: "新大久保1F",
-
-    // --- 店名 ---
-    name: "Wagyu Steak & Hamburger Pizza (Halal Vegan Gluten Free) Kabuki Shin Okubo Restaurant 新宿 和牛 拉面 餐厅",
-    name_short: "Shin-Okubo",
-
-    // --- URL（ページのアドレスになります） ---
-    region: "tokyo",
-    slug: "shin-okubo",
-
-    // --- ページ内の地名表示 ---
-    area_label: "SHIN-OKUBO · TOKYO",
-    city: "Tokyo",
-    hero_headline_place: "Tokyo Shin-Okubo",
-
-    // --- 住所・最寄り駅 ---
-    address_jp: "〒169-0073 東京都新宿区百人町１丁目１−２８ 1F",
-    address_en: "1F, 1-28 Hyakunincho 1-chome, Shinjuku-ku, Tokyo 169-0073, Japan",
-    station_en: "Shin-Okubo",
-    station_note: "Hyakunincho, Shinjuku-ku",
-
-    // --- 営業時間 ---
-    hours: "11:00 — 25:00",
-    hours_note: "Open Daily · until 1:00 AM",
-    hours_special: "",
-
-    // --- モーニング（朝食・ブランチ） ---
-    morning: false,
-    morning_hours: "",
-    morning_note: "",
-
-    // --- 電話番号 ---
-    tel_display: "090-2265-7102",
-    tel_raw: "819022657102",
-
-    // --- リンク ---
-    reserve_system: "tablecheck",       // "tablecheck"（外部予約サイト）/ "form"（自社フォーム）。このLPは全店 tablecheck
-    tablecheck_url: "",
-    maps_link: "https://maps.app.goo.gl/ENuVfdJZuARJvQjn7",
-    maps_embed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d760.4621575436136!2d139.7020532!3d35.698213!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d0a84c996ff%3A0xa473959440d7db81!2zV2FneXUgU3RlYWsgJiBIYW1idXJnZXIgUGl6emEgKEhhbGFsIFZlZ2FuIEdsdXRlbiBGcmVlKSBLYWJ1a2kgU2hpbiBPa3VibyBSZXN0YXVyYW50IOaWsOWuvyDlkozniZsg5ouJ6Z2iIOmkkOWOhQ!5e0!3m2!1sja!2sjp!4v1778840962512!5m2!1sja!2sjp",
-    instagram_url: "https://www.instagram.com/shinjuku_5w_tokyo?igsh=MW01OGZ5YXhvaWNsZw==",
-
-    // --- Googleレビュー ---
-    google_rating: "4.9",
-    google_count: "1,112",
-    google_rating_img: "assets/shinokubo_review.jpg",
-
-    // --- ヒーロー写真 ---
-    hero_photos: [
-      "assets/hero_shin-okubo_1.jpg",
-      "assets/hero_shin-okubo_2.jpg",
     ],
   },
 
@@ -1015,63 +954,6 @@ const stores = [
     tablecheck_url: "",
     maps_link: "https://maps.app.goo.gl/G3MeGY4BVboUxVYMA",
     maps_embed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1620.849976870516!2d139.69644088096413!3d35.65976343120024!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d88255f46d9%3A0x178977c5bb48b891!2zV2FneXUgU3RlYWsgJiBIYW1idXJnZXIgKEhhbGFsIFZlZ2FuIEdsdXRlbiBmcmVlKSBTaGlidXlhIFJlc3RhdXJhbnQg5rap6LC3IOWSjOeJmyDppJDljoU!5e0!3m2!1sja!2sjp!4v1789362487782!5m2!1sja!2sjp",
-    instagram_url: "https://www.instagram.com/5w_tokyo_official/",
-
-    // --- Googleレビュー ---
-    google_rating: "",
-    google_count: "",
-    google_rating_img: "assets/google_rating.jpg",
-
-    // --- ヒーロー写真 ---
-    hero_photos: [],
-  },
-
-  // ─────────────────────────────────────────────
-  // 祇園四条店   →  /kyoto/gion/
-  //   旧 omakase 祇園店（sushi）の業態変更。住所・電話・地図は omakase 時代と同じ
-  // ─────────────────────────────────────────────
-  {
-    // --- 社内名称（社内での呼び名。自由記入。ページには出ません） ---
-    internal_name: "祇園四条",
-
-    // --- 店名 ---
-    name: "Wagyu Hamburger Kobe Beef Halal Vegan Gion Restaurant 京都美食",
-    name_short: "Gion",
-
-    // --- URL（ページのアドレスになります） ---
-    region: "kyoto",
-    slug: "gion",
-
-    // --- ページ内の地名表示 ---
-    area_label: "GION · KYOTO",
-    city: "Kyoto",
-    hero_headline_place: "Kyoto Gion",
-
-    // --- 住所・最寄り駅 ---
-    address_jp: "〒605-0078 京都府京都市東山区富永町１３５",
-    address_en: "135 Tominaga-cho, Higashiyama-ku, Kyoto-shi, Kyoto 605-0078, Japan",
-    station_en: "Gion-Shijo Station",
-    station_note: "Tominaga-cho, Higashiyama-ku",
-
-    // --- 営業時間 ---
-    hours: "11:00 — 23:00",
-    hours_note: "Open Daily",
-    hours_special: "",
-
-    // --- モーニング（朝食・ブランチ） ---
-    morning: false,
-    morning_hours: "",
-    morning_note: "",
-
-    // --- 電話番号 ---
-    tel_display: "070-3527-8163",
-    tel_raw: "817035278163",
-
-    // --- リンク ---
-    reserve_system: "tablecheck",
-    tablecheck_url: "",  // omakase 祇園店と共用（2026-09 リダイレクト後URLを確認済み）
-    maps_link: "https://maps.app.goo.gl/TbMo3qDpCAJdZxQ28",
-    maps_embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1633.39!2d135.7737978!3d35.0043878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600109a786ed6fa1%3A0xab65ce235f13f050!2sWagyu%20Hamburger%20Kobe%20Beef%20Halal%20Vegan%20Gion%20Restaurant%20%E4%BA%AC%E9%83%BD%E7%BE%8E%E9%A3%9F!5e0!3m2!1sja!2sjp!4v1789603200000!5m2!1sja!2sjp",
     instagram_url: "https://www.instagram.com/5w_tokyo_official/",
 
     // --- Googleレビュー ---
