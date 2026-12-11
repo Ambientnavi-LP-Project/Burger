@@ -1342,13 +1342,13 @@ const stores = [
       philosophy_lead: "Every plate is built on three uncompromising commitments — to craft, to faith, and to the quality of the wagyu itself.",
       pillars: [
         { num: "01", title: "Halal Muslim Friendly", text: "Every ingredient, utensil and process — uncompromisingly, transparently halal-friendly." },
-        { num: "02", title: "Vegan & Gluten Free", text: "A full plant-based Food set option." },
+        { num: "02", title: "Gluten Free", text: "Gluten-free options available on the menu." },
         { num: "03", title: "Premium Wagyu", text: "Carefully selected wagyu — in the steak and in the patty." },
       ],
       gallery_eyebrow: "The Plate",
       gallery_title: "A study in detail",
       gallery_label: "The signature plate",
-      halal_text: "A halal-friendly menu with vegan and gluten-free options, designed so every guest can enjoy authentic wagyu with confidence.",
+      halal_text: "A halal-friendly menu with gluten-free options, designed so every guest can enjoy authentic wagyu with confidence.",
     },
   },
 ];
