@@ -1264,7 +1264,7 @@ const stores = [
   //   電話（Notion: 12/2取得予定）・地図（GB開設後）・営業時間は確定待ち（下の TODO）。
   //   電話番号は英国なので tel_raw は「先頭の0を取って 44 を付ける」（例: 020 1234 5678 → 442012345678）。
   //   tel_raw も tablecheck_url も空の間は、予約／電話ボタンは自動で非表示になります。
-  //   写真は明洞バーガーのもの（ステーキとバーガーのみ）を仮で使用。差し替えは assets/london/ へ。
+  //   ギャラリー写真2枚は 2026-12-11 に差し替え済み（burger-steak.jpg / burger-don.jpg）。写真は assets/london/ に置く。
   // ─────────────────────────────────────────────
   {
     design: "myeongdong",
@@ -1319,8 +1319,8 @@ const stores = [
     // --- 画像 ---（明洞バーガーの写真を仮で使用。ピザは無いので外している）
     hero_image: "/assets/london/hero.jpg",
     gallery_images: [
-      { img: "/assets/london/steak.jpg",        label: "Wagyu steak" },
-      { img: "/assets/london/steak-burger.jpg", label: "Steak & wagyu burger" },
+      { img: "/assets/london/burger-steak.jpg", label: "Wagyu burger & steak" },
+      { img: "/assets/london/burger-don.jpg",   label: "Wagyu burger & wagyu bowl" },
     ],
 
     // --- Tripadvisor ---（明洞と同じく銀座本店の実績として掲載）
