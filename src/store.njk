@@ -120,6 +120,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .lang-switcher button { appearance: none; border: none; background: transparent; color: rgba(245,237,224,.6); font-family: 'Noto Sans JP', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 5px 9px; border-radius: 100px; cursor: pointer; transition: background .2s, color .2s; }
     .lang-switcher button:hover { color: #f5ede0; }
     .lang-switcher button.active { background: #c9a84c; color: #18140c; }
+    /* スマホ: 固定表示だとファーストビューの「予約/電話」ボタンに重なるため、ヒーロー上部に置く */
+    @media (max-width: 767px) {
+      .lang-switcher { position: absolute; top: 32px; bottom: auto; right: auto; left: 50%; transform: translateX(-50%); }
+      .hero-name { top: 80px !important; }
+    }
     .review-carousel img { flex: 0 0 82vw; max-width: 300px; border-radius: 12px; height: auto; display: block; scroll-snap-align: start; box-shadow: 0 2px 12px rgba(24,20,12,.1); }
     @media (min-width: 768px) { .review-carousel { overflow-x: visible; flex-wrap: nowrap; align-items: flex-start; scroll-snap-type: none; margin: 0; gap: 10px; } .review-carousel img { flex: 1 1 0; width: 0; max-width: none; scroll-snap-align: none; } .review-swipe-hint { display: none; } }
   </style>
@@ -130,19 +135,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div class="lang-switcher" role="group" aria-label="Language switcher">
-    <button type="button" data-lang="en" class="active">EN</button>
-    <button type="button" data-lang="fr">FR</button>
-    <button type="button" data-lang="zh">中文</button>
-    <button type="button" data-lang="ko">한국어</button>
-  </div>
-
   <div class="walkin-bar">
     WALK-INS WELCOME &nbsp;·&nbsp; ウォークイン歓迎 &nbsp;·&nbsp; ترحيب بالزوار بدون حجز
   </div>
 
   <!-- ① HERO -->
   <section id="sec-hero" data-section="hero" class="hero-wrap">
+    <!-- 言語切り替え: PCは画面右下に固定、スマホはヒーロー上部に置く（CTAボタンと重ならないように） -->
+    <div class="lang-switcher" role="group" aria-label="Language switcher">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="ko">한국어</button>
+    </div>
     <div class="triptych">
       <div class="tri-col">
         <video autoplay muted loop playsinline preload="auto" poster="/assets/burger2.jpg">
@@ -158,7 +163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           {% endfor %}
         </div>
         {% else %}
-        <div style="position:absolute; inset:0; background:#080808;"></div>
+        <div class="tri-img" style="background-image:url('/assets/burger2.jpg'); filter:brightness(.42);"></div>
         {% endif %}
         <div class="tri-overlay"></div>
       </div>
@@ -172,10 +177,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="hero-overlay"></div>
 
-    <div class="reveal" style="position:absolute; top:42px; left:50%; transform:translateX(-50%); text-align:center; z-index:1; width:92%; max-width:620px;">
+    <div class="hero-name" style="position:absolute; top:42px; left:0; right:0; margin:0 auto; text-align:center; z-index:1; width:92%; max-width:620px;">
+      <div class="reveal">
       <p style="font-family:'Cormorant Garamond', serif; font-size:clamp(.92rem,3.4vw,1.15rem); letter-spacing:.05em; color:#f5ede0; font-weight:400; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere;">
         {{ store.name }}
       </p>
+      </div>
     </div>
 
     <div style="position:relative; z-index:1; text-align:center; width:100%; max-width:360px;">
