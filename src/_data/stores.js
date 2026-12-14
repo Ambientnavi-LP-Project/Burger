@@ -505,10 +505,12 @@ const stores = [
     google_rating_img: "assets/pontocho_review.jpg",
 
     // --- ヒーロー写真 ---
-    hero_photos: [
-      "assets/hero_pontocho_1.jpg",
-      "assets/hero_pontocho_2.jpg",
-    ],
+    // 先斗町の店舗写真（assets/hero_pontocho_*.jpg）が未アップロードのため一旦外す。
+    // 写真を assets/ に置いたら下のコメントを外す。
+    // hero_photos: [
+    //   "assets/hero_pontocho_1.jpg",
+    //   "assets/hero_pontocho_2.jpg",
+    // ],
   },
 
   // ─────────────────────────────────────────────
