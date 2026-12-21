@@ -898,7 +898,7 @@ const stores = [
     // --- リンク ---
     reserve_system: "tablecheck",
     tablecheck_url: "",                 // 未開設。空のままなので「電話で予約」ボタンになります
-    maps_link: "",                      // GB開設後にGoogleマップの共有URLを入れる
+    maps_link: "https://maps.google.com/maps?cid=8393924037475796983",   // GB（Googleマップ）の店舗ページ。12/21追加
     maps_embed: "",
     instagram_url: "https://www.instagram.com/5w_tokyo_official/",
 
@@ -1245,7 +1245,7 @@ const stores = [
     // --- リンク ---
     reserve_system: "tablecheck",
     tablecheck_url: "",                 // 未開設。空のままなので「電話で予約」ボタンになります
-    maps_link: "",                      // GB開設後に 共有→リンクをコピー の URL を貼る
+    maps_link: "https://maps.google.com/maps?cid=15483826367288411858",   // GB（Googleマップ）の店舗ページ。12/21追加
     maps_embed: "",                     // GB開設後に 共有→地図を埋め込む の src の中身だけを貼る
     instagram_url: "https://www.instagram.com/5w_tokyo_official/",
 
