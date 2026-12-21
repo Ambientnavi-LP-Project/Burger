@@ -127,6 +127,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     .review-carousel img { flex: 0 0 82vw; max-width: 300px; border-radius: 12px; height: auto; display: block; scroll-snap-align: start; box-shadow: 0 2px 12px rgba(24,20,12,.1); }
     @media (min-width: 768px) { .review-carousel { overflow-x: visible; flex-wrap: nowrap; align-items: flex-start; scroll-snap-type: none; margin: 0; gap: 10px; } .review-carousel img { flex: 1 1 0; width: 0; max-width: none; scroll-snap-align: none; } .review-swipe-hint { display: none; } }
+    /* 画面下の固定ボタン（スマホのみ）。ヒーローとアクセス欄が見えている間は隠す（同じボタンが並ぶため） */
+    .float-cta { display: none; }
+    @media (max-width: 767px) {
+      .float-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(8,8,8,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(201,168,76,.25); transform: translateY(110%); transition: transform .3s ease; }
+      .float-cta.is-shown { transform: translateY(0); }
+      .float-cta a { flex: 1 1 0; display: flex; align-items: center; justify-content: center; border-radius: 100px; padding: 13px 10px; font-size: 14px; font-weight: 600; letter-spacing: .02em; line-height: 1.2; text-align: center; text-decoration: none; }
+      .float-cta .fc-main { background: #e63c2f; color: #fff; }
+      .float-cta .fc-sub { background: transparent; color: #f5ede0; border: 1px solid rgba(245,237,224,.4); }
+      #sec-footer { padding-bottom: 96px !important; }
+    }
   </style>
 </head>
 <body>
@@ -955,6 +965,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (el.tagName === 'FOOTER') { el._secObs = ioEnd; ioEnd.observe(el); }
         else if (el.offsetParent !== null) { el._secObs = io; io.observe(el); }
       });
+    })();
+  </script>
+  <!-- 画面下の固定ボタン（スマホのみ） -->
+  {% if store.maps_link or store.tablecheck_url or store.tel_raw %}
+  <div class="float-cta" id="float-cta" aria-hidden="true">
+    {% if store.maps_link %}<a href="{{ store.maps_link }}" target="_blank" rel="noopener" class="fc-main" data-ga-event="map_click" data-ga-location="float_cta"><span data-i18n="cta_directions">Get Directions</span></a>{% endif %}
+    {% if store.tablecheck_url %}<a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="{% if store.maps_link %}fc-sub{% else %}fc-main{% endif %}" data-ga-event="reserve_click" data-ga-location="float_cta"><span data-i18n="cta_reserve">Reserve a Table</span></a>{% elif store.tel_raw %}<a href="tel:+{{ store.tel_raw }}" class="{% if store.maps_link %}fc-sub{% else %}fc-main{% endif %}" data-ga-event="tel_click" data-ga-location="float_cta"><span data-i18n="cta_call">Call to Reserve</span></a>{% endif %}
+  </div>
+  {% endif %}
+
+  <script>
+    /* === 画面下の固定ボタン：ヒーローかアクセス欄が見えている間は隠す === */
+    (function () {
+      var bar = document.getElementById('float-cta');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      var hide = {};
+      function update() {
+        var show = !hide.hero && !hide.visit;
+        bar.classList.toggle('is-shown', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { hide[en.target.getAttribute('data-section')] = en.isIntersecting; });
+        update();
+      }, { threshold: 0 });
+      ['sec-hero', 'sec-visit'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     })();
   </script>
 {% include "partials/acq-forward.njk" %}
